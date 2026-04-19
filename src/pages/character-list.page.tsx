@@ -21,6 +21,46 @@ const genderOptions = [
   { value: "unknown", label: "Desconocido" },
 ];
 
+function DimensionLogIcon() {
+  return (
+    <svg
+      width="36"
+      height="36"
+      viewBox="0 0 36 36"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <circle cx="18" cy="18" r="17" stroke="#4ade80" strokeWidth="1.5" />
+      <ellipse
+        cx="18"
+        cy="18"
+        rx="17"
+        ry="6"
+        stroke="#4ade80"
+        strokeWidth="1.2"
+        strokeDasharray="3 2"
+        transform="rotate(-35 18 18)"
+        opacity="0.5"
+      />
+      <ellipse
+        cx="18"
+        cy="18"
+        rx="6"
+        ry="17"
+        stroke="#4ade80"
+        strokeWidth="1.2"
+        strokeDasharray="3 2"
+        opacity="0.3"
+      />
+      <circle cx="18" cy="18" r="3.5" fill="#4ade80" />
+      <circle cx="18" cy="18" r="1.5" fill="#ffffff" />
+      <circle cx="29" cy="14" r="2.5" fill="#4ade80" opacity="0.8" />
+      <circle cx="29" cy="14" r="1" fill="#ffffff" opacity="0.6" />
+      <circle cx="7" cy="22" r="1.5" fill="#4ade80" opacity="0.5" />
+    </svg>
+  );
+}
+
 export function CharacterListPage() {
   const [page, setPage] = useState(1);
   const [name, setName] = useState("");
@@ -57,9 +97,12 @@ export function CharacterListPage() {
       <div className="bg-gray-900 border-b border-gray-800 sticky top-0 z-10">
         <div className="max-w-7xl mx-auto px-4 py-4">
           <div className="flex items-center justify-between mb-4">
-            <h1 className="text-2xl font-bold text-green-400">
-              🌀 DimensionLog
-            </h1>
+            <div className="flex items-center gap-3">
+              <DimensionLogIcon />
+              <span className="text-2xl font-bold text-green-400 tracking-tight">
+                Dimension<span className="text-white">Log</span>
+              </span>
+            </div>
             {isFetching && !isLoading && (
               <span className="text-xs text-gray-400 animate-pulse">
                 Actualizando...
